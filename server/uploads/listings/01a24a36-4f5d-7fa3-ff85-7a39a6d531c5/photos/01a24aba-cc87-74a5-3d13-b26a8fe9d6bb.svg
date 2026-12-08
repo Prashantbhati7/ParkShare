@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#0D1012"/>
+  <rect x="28" y="28" width="744" height="444" rx="20" fill="#14191D" stroke="#263038" stroke-width="3"/>
+  <g stroke="#263038" stroke-width="4" stroke-dasharray="14 10">
+    <line x1="180" y1="90" x2="180" y2="410"/>
+    <line x1="620" y1="90" x2="620" y2="410"/>
+  </g>
+  <rect x="220" y="120" width="360" height="240" rx="16" fill="#1B2228" stroke="#F0AD3E" stroke-width="3"/>
+  <text x="400" y="218" text-anchor="middle" fill="#F0AD3E" font-family="monospace" font-size="56" font-weight="700">B1-04</text>
+  <text x="400" y="268" text-anchor="middle" fill="#F4F6F8" font-family="sans-serif" font-size="24" font-weight="600">CCTV & Pillar Landmark</text>
+  <rect x="315" y="294" width="170" height="34" rx="17" fill="#F0AD3E" fill-opacity="0.16" stroke="#F0AD3E" stroke-width="1.5"/>
+  <text x="400" y="317" text-anchor="middle" fill="#F0AD3E" font-family="monospace" font-size="14" font-weight="700">LANDMARK</text>
+  <text x="56" y="72" fill="#9BA7B4" font-family="monospace" font-size="15">PARKSHARE VERIFIED BAY VIEW</text>
+</svg>

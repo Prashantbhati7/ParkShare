@@ -1,0 +1,70 @@
+# Local Development Infrastructure
+# Run: docker compose up -d
+# Services: postgres+postgis, redis, minio, mailpit
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: parkshare-db
+    environment:
+      POSTGRES_USER: parkshare
+      POSTGRES_PASSWORD: parkshare
+      POSTGRES_DB: parkshare
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parkshare"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: parkshare-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    container_name: parkshare-storage
+    ports:
+      - "9000:8333"  # S3 API
+    environment:
+      AWS_ACCESS_KEY_ID: minio
+      AWS_SECRET_ACCESS_KEY: minio12345
+      S3_BUCKET: parkshare
+    volumes:
+      - seaweeddata:/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: parkshare-mailpit
+    ports:
+      - "8025:8025"  # Web UI
+      - "1025:1025"  # SMTP
+    volumes:
+      - mailpitdata:/data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8025/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  pgdata:
+  redisdata:
+  seaweeddata:
+  mailpitdata:
+
+networks:
+  default:
+    name: parkshare-local

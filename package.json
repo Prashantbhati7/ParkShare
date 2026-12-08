@@ -1,0 +1,31 @@
+{
+  "name": "parkshare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ParkShare — On-demand urban parking marketplace (/client + /server)",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "prisma:generate": "npm --prefix server run prisma:generate",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d",
+    "db:init": "server/node_modules/.bin/prisma db push --schema=server/prisma/schema.prisma && server/node_modules/.bin/prisma db execute --file=server/prisma/init-constraints.sql --schema=server/prisma/schema.prisma",
+    "seed": "npm --prefix server run seed",
+    "keys:gen": "mkdir -p .keys && openssl genpkey -algorithm ed25519 -out .keys/jwt.pem && openssl pkey -in .keys/jwt.pem -pubout -out .keys/jwt.pub && echo 'Keys generated in .keys/'"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

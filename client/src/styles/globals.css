@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ps-asphalt: oklch(0.16 0.008 245);
+  --ps-curb: oklch(0.205 0.01 245);
+  --ps-curb-high: oklch(0.25 0.012 245);
+  --ps-concrete: oklch(0.30 0.014 245);
+  --ps-concrete-strong: oklch(0.38 0.016 245);
+  --ps-chalk: oklch(0.96 0.005 95);
+  --ps-stencil: oklch(0.72 0.012 245);
+  --ps-muted: oklch(0.56 0.012 245);
+  --ps-paint: oklch(0.77 0.165 72);
+  --ps-paint-hover: color-mix(in oklch, var(--ps-paint) 86%, var(--ps-chalk));
+  --ps-paint-wash: color-mix(in oklch, var(--ps-paint) 14%, transparent);
+  --ps-bay-free: oklch(0.66 0.145 155);
+  --ps-bay-stop: oklch(0.61 0.185 25);
+
+  /* Legacy aliases kept aligned */
+  --ps-canvas: var(--ps-asphalt);
+  --ps-surface: var(--ps-curb);
+  --ps-elevated: var(--ps-curb-high);
+  --ps-border: var(--ps-concrete);
+  --ps-border-strong: var(--ps-concrete-strong);
+  --ps-text: var(--ps-chalk);
+  --ps-text-secondary: var(--ps-stencil);
+  --ps-text-muted: var(--ps-muted);
+  --ps-amber: var(--ps-paint);
+  --ps-amber-hover: var(--ps-paint-hover);
+  --ps-emerald: var(--ps-bay-free);
+  --ps-crimson: var(--ps-bay-stop);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: var(--ps-asphalt);
+    color: var(--ps-chalk);
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    border-color: var(--ps-concrete);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ps-paint);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.asphalt-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--ps-concrete) 48%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--ps-concrete) 48%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.ps-stall-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklch, var(--ps-paint) 16%, transparent) 0px,
+    color-mix(in oklch, var(--ps-paint) 16%, transparent) 8px,
+    transparent 8px,
+    transparent 24px
+  );
+}
+
+.ps-ticket-cut {
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+}
+
+.ps-curb-cut {
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - 22px) 0%,
+    100% 22px,
+    100% 100%,
+    0% 100%
+  );
+}
+
+.ps-hero-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--ps-chalk) 32%, transparent);
+}
+
+.ps-mask-radial-dark {
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, transparent 100%);
+}
+
+.ps-mask-fade-edges {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
+}
+
+.ps-perspective-stage {
+  perspective: 1100px;
+}
+
+.ps-tilted-sheet {
+  transform: rotateX(2deg) rotateY(-3deg) translateZ(16px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps-perspective-stage:hover .ps-tilted-sheet {
+  transform: rotateX(0deg) rotateY(0deg) translateZ(24px);
+}
+
+.ps-offscreen-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 720px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ps-asphalt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ps-concrete);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ps-concrete-strong);
+}
+
+.leaflet-container {
+  background: var(--ps-asphalt);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.ps-map-dark-tiles .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(85%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--ps-curb);
+  color: var(--ps-chalk);
+  border: 1px solid var(--ps-concrete-strong);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in oklch, var(--ps-asphalt) 88%, transparent) !important;
+  color: var(--ps-muted) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--ps-stencil) !important;
+}
+
+@keyframes ps-enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ps-topdown-glide {
+  0%,
+  100% {
+    transform: translate3d(-10px, 5px, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(10px, -6px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes ps-scroll-cue {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
+  }
+}
+
+.ps-animate-enter {
+  animation: ps-enter-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps-animate-enter-delay {
+  animation: ps-enter-rise 0.75s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps-animate-topdown {
+  animation: ps-topdown-glide 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ps-animate-scroll-cue {
+  animation: ps-scroll-cue 2.1s ease-in-out infinite;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes ps-scroll-hero-bg-text {
+    0% {
+      transform: translate3d(0, 0px, 0) scale(1);
+      opacity: 1;
+    }
+    45% {
+      transform: translate3d(0, 64px, 0) scale(0.94);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translate3d(0, 108px, 0) scale(0.91);
+      opacity: 0.1;
+    }
+  }
+
+  @keyframes ps-scroll-hero-cars {
+    0% {
+      transform: translate3d(0, 0px, 0) scale(1);
+    }
+    45% {
+      transform: translate3d(0, -30px, 0) scale(1.055);
+    }
+    100% {
+      transform: translate3d(0, -56px, 0) scale(1.09);
+    }
+  }
+
+  @keyframes ps-scroll-hero-backdrop {
+    0% {
+      transform: translate3d(0, 0px, 0) scale(1.02);
+    }
+    100% {
+      transform: translate3d(0, 76px, 0) scale(1.12);
+    }
+  }
+
+  .ps-scroll-hero-text {
+    animation: ps-scroll-hero-bg-text linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 850px;
+    will-change: transform, opacity;
+  }
+
+  .ps-scroll-hero-cars {
+    animation: ps-scroll-hero-cars linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 850px;
+    will-change: transform;
+  }
+
+  .ps-scroll-hero-backdrop {
+    animation: ps-scroll-hero-backdrop linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 920px;
+    will-change: transform;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes ps-view-reveal-clip {
+    from {
+      opacity: 0.35;
+      transform: translate3d(0, 36px, 0);
+    }
+    38% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes ps-view-parallax-back {
+    from {
+      transform: translate3d(0, 32px, 0) scale(0.97);
+    }
+    to {
+      transform: translate3d(0, -32px, 0) scale(1.03);
+    }
+  }
+
+  @keyframes ps-view-parallax-front {
+    from {
+      transform: translate3d(0, 52px, 0) scale(0.98);
+    }
+    to {
+      transform: translate3d(0, -40px, 0) scale(1.04);
+    }
+  }
+
+  .ps-view-reveal {
+    animation: ps-view-reveal-clip linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+    will-change: transform, opacity;
+  }
+
+  .ps-view-back {
+    animation: ps-view-parallax-back linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+    will-change: transform;
+  }
+
+  .ps-view-front {
+    animation: ps-view-parallax-front linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
