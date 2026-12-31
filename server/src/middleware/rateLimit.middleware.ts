@@ -25,11 +25,12 @@ export function createRateLimiter(redis: Redis, config: RateLimitConfig) {
     const key = `${keyPrefix}:${keyGenerator(req)}`;
     const now = Date.now();
     const windowStart = now - windowMs;
+    const member = `${now}-${Math.random()}`;
 
     const multi = redis.multi();
     multi.zremrangebyscore(key, 0, windowStart);
     multi.zcard(key);
-    multi.zadd(key, now, `${now}-${Math.random()}`);
+    multi.zadd(key, now, member);
     multi.expire(key, Math.ceil(windowMs / 1000) + 1);
 
     const results = await multi.exec();
@@ -49,9 +50,9 @@ export function createRateLimiter(redis: Redis, config: RateLimitConfig) {
     const originalSend = _res.send;
     _res.send = function (body?: any): Response {
       if (skipSuccessfulRequests && _res.statusCode < 400) {
-        redis.zrem(key, `${now}-${Math.random()}`).catch(() => {});
+        redis.zrem(key, member).catch(() => {});
       } else if (skipFailedRequests && _res.statusCode >= 400) {
-        redis.zrem(key, `${now}-${Math.random()}`).catch(() => {});
+        redis.zrem(key, member).catch(() => {});
       }
       return originalSend.call(this, body);
     };
