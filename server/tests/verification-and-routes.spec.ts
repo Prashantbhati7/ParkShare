@@ -10,6 +10,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import { SignJWT } from 'jose';
 import type { Container } from '../src/config/container';
+import { config as testConfig } from '../src/config/env';
 import { FrozenClock } from '../src/utils/clock';
 import { errorMiddleware } from '../src/middleware/error.middleware';
 import { jsonBigIntReplacer } from '../src/utils/serialization';
@@ -266,8 +267,8 @@ function createTestHarness(configOverrides: Record<string, unknown> = {}, tempUp
       LOG_LEVEL: 'error',
       DATABASE_URL: 'postgresql://test',
       REDIS_URL: 'redis://test',
-      JWT_PRIVATE_KEY_PATH: './test-keys/jwt.pem',
-      JWT_PUBLIC_KEY_PATH: './test-keys/private.pem',
+      JWT_PRIVATE_KEY_PATH: testConfig.JWT_PRIVATE_KEY_PATH,
+      JWT_PUBLIC_KEY_PATH: testConfig.JWT_PUBLIC_KEY_PATH,
       JWT_ACCESS_TTL_SEC: 900,
       REFRESH_TTL_DAYS: 30,
       OTP_HMAC_SECRET: 'test-secret-key-for-testing-only-32chars!!',

@@ -8,6 +8,8 @@ module.exports = {
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
+  globalSetup: '<rootDir>/jest.global-setup.cjs',
+  globalTeardown: '<rootDir>/jest.global-teardown.cjs',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.cjs'],
   testTimeout: 10000,
   verbose: true,

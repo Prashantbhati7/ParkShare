@@ -3,6 +3,7 @@
  * Tests OTP, JWT, Sessions, Email Verification, OAuth flows
  */
 
+import { config as testConfig } from '../src/config/env';
 import { IdentityUseCases } from '../src/services/identity.service';
 import { Container } from '../src/config/container';
 import { FrozenClock } from '../src/utils/clock';
@@ -86,8 +87,8 @@ function createMockContainer(overrides: Partial<Container> = {}): Container {
       LOG_LEVEL: 'debug',
       DATABASE_URL: 'postgresql://test',
       REDIS_URL: 'redis://test',
-      JWT_PRIVATE_KEY_PATH: './test-keys/jwt.pem',
-      JWT_PUBLIC_KEY_PATH: './test-keys/jwt.pub',
+      JWT_PRIVATE_KEY_PATH: testConfig.JWT_PRIVATE_KEY_PATH,
+      JWT_PUBLIC_KEY_PATH: testConfig.JWT_PUBLIC_KEY_PATH,
       JWT_ACCESS_TTL_SEC: 900,
       REFRESH_TTL_DAYS: 30,
       OTP_HMAC_SECRET: 'test-secret-key-for-testing-only-32chars!!',

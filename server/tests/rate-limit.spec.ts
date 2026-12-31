@@ -147,6 +147,66 @@ describe('createRateLimiter', () => {
     const multi = mockRedis.multi();
     expect(multi.zadd).toHaveBeenCalledWith('test:user-123', expect.any(Number), expect.any(String));
   });
+
+  it('should remove the exact member added when skipSuccessfulRequests is true', async () => {
+    const multi = {
+      zremrangebyscore: jest.fn().mockReturnThis(),
+      zcard: jest.fn().mockReturnThis(),
+      zadd: jest.fn().mockReturnThis(),
+      expire: jest.fn().mockReturnThis(),
+      exec: jest.fn().mockResolvedValue([[null, 0], [null, 0], [null, 1], [null, true]]),
+    };
+    const redis = {
+      multi: jest.fn(() => multi),
+      ttl: jest.fn().mockResolvedValue(60),
+      zrem: jest.fn().mockResolvedValue(1),
+    };
+
+    const limiter = createRateLimiter(redis as any, {
+      windowMs: 60_000,
+      maxRequests: 5,
+      keyPrefix: 'test',
+      skipSuccessfulRequests: true,
+    });
+
+    await limiter(mockReq, mockRes, next);
+    const addedMember = multi.zadd.mock.calls[0][2];
+
+    mockRes.statusCode = 200;
+    mockRes.send('ok');
+
+    expect(redis.zrem).toHaveBeenCalledWith('test:127.0.0.1', addedMember);
+  });
+
+  it('should remove the exact member added when skipFailedRequests is true', async () => {
+    const multi = {
+      zremrangebyscore: jest.fn().mockReturnThis(),
+      zcard: jest.fn().mockReturnThis(),
+      zadd: jest.fn().mockReturnThis(),
+      expire: jest.fn().mockReturnThis(),
+      exec: jest.fn().mockResolvedValue([[null, 0], [null, 0], [null, 1], [null, true]]),
+    };
+    const redis = {
+      multi: jest.fn(() => multi),
+      ttl: jest.fn().mockResolvedValue(60),
+      zrem: jest.fn().mockResolvedValue(1),
+    };
+
+    const limiter = createRateLimiter(redis as any, {
+      windowMs: 60_000,
+      maxRequests: 5,
+      keyPrefix: 'test',
+      skipFailedRequests: true,
+    });
+
+    await limiter(mockReq, mockRes, next);
+    const addedMember = multi.zadd.mock.calls[0][2];
+
+    mockRes.statusCode = 500;
+    mockRes.send('error');
+
+    expect(redis.zrem).toHaveBeenCalledWith('test:127.0.0.1', addedMember);
+  });
 });
 
 describe('rateLimiters presets', () => {

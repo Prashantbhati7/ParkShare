@@ -10,6 +10,7 @@ import { createHmac } from 'node:crypto';
 import { IncomingMessage, ServerResponse } from 'node:http';
 import { Duplex } from 'node:stream';
 import type { Container } from '../src/config/container';
+import { config as testConfig } from '../src/config/env';
 import { FrozenClock } from '../src/utils/clock';
 import { errorMiddleware } from '../src/middleware/error.middleware';
 import { jsonBigIntReplacer } from '../src/utils/serialization';
@@ -264,8 +265,8 @@ function createHarness(configOverrides: Record<string, unknown> = {}) {
       LOG_LEVEL: 'error',
       DATABASE_URL: 'postgresql://test',
       REDIS_URL: 'redis://test',
-      JWT_PRIVATE_KEY_PATH: './test-keys/jwt.pem',
-      JWT_PUBLIC_KEY_PATH: './test-keys/public.pem',
+      JWT_PRIVATE_KEY_PATH: testConfig.JWT_PRIVATE_KEY_PATH,
+      JWT_PUBLIC_KEY_PATH: testConfig.JWT_PUBLIC_KEY_PATH,
       JWT_ACCESS_TTL_SEC: 900,
       REFRESH_TTL_DAYS: 30,
       OTP_HMAC_SECRET: 'test-secret-key-for-testing-only-32chars!!',

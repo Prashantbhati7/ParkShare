@@ -10,6 +10,20 @@ describe('resolveAvailability', () => {
   const listingTimezone = 'Asia/Kolkata';
   const baseDate = new Date('2026-01-05T00:00:00Z'); // Monday
 
+  const getHourInTz = (date: Date, timeZone = listingTimezone): number =>
+    Number(
+      new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        hour: '2-digit',
+        hour12: false,
+      }).format(date)
+    ) % 24;
+
+  const getWeekdayInTz = (date: Date, timeZone = listingTimezone): number => {
+    const short = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(date);
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(short);
+  };
+
   // Helper to create a rule
   const rule = (weekday: number, startMin: number, endMin: number): AvailabilityRule => ({
     id: `rule-${weekday}-${startMin}-${endMin}`,
@@ -66,8 +80,8 @@ describe('resolveAvailability', () => {
       // Should have 1 window for Monday
       expect(result.length).toBe(1);
       expect(result[0].freeSpaces).toBe(1);
-      expect(result[0].start.getHours()).toBe(10); // 10:00 in IST
-      expect(result[0].end.getHours()).toBe(20);  // 20:00 in IST
+      expect(getHourInTz(result[0].start)).toBe(10); // 10:00 in IST
+      expect(getHourInTz(result[0].end)).toBe(20);  // 20:00 in IST
     });
 
     it('should expand rules for each matching weekday', () => {
@@ -189,9 +203,9 @@ describe('resolveAvailability', () => {
 
       expect(result.length).toBe(2);
       // Monday 10:00-20:00
-      expect(result[0].start.getDay()).toBe(1);
+      expect(getWeekdayInTz(result[0].start)).toBe(1);
       // Tuesday 10:00-14:00 (from ADD exception)
-      expect(result[1].start.getDay()).toBe(2);
+      expect(getWeekdayInTz(result[1].start)).toBe(2);
     });
 
     it('should block availability with BLOCK exception', () => {
@@ -215,8 +229,8 @@ describe('resolveAvailability', () => {
 
       // Should have two windows: 10:00-12:00 and 14:00-20:00
       expect(result.length).toBe(2);
-      expect(result[0].end.getHours()).toBe(12);
-      expect(result[1].start.getHours()).toBe(14);
+      expect(getHourInTz(result[0].end)).toBe(12);
+      expect(getHourInTz(result[1].start)).toBe(14);
     });
 
     it('should handle overlapping ADD and BLOCK exceptions', () => {
@@ -350,8 +364,8 @@ describe('resolveAvailability', () => {
 
       // Should merge to single window 10:00-20:00
       expect(result.length).toBe(1);
-      expect(result[0].start.getHours()).toBe(10);
-      expect(result[0].end.getHours()).toBe(20);
+      expect(getHourInTz(result[0].start)).toBe(10);
+      expect(getHourInTz(result[0].end)).toBe(20);
     });
 
     it('should merge adjacent rules', () => {
@@ -374,8 +388,8 @@ describe('resolveAvailability', () => {
       });
 
       expect(result.length).toBe(1);
-      expect(result[0].start.getHours()).toBe(10);
-      expect(result[0].end.getHours()).toBe(20);
+      expect(getHourInTz(result[0].start)).toBe(10);
+      expect(getHourInTz(result[0].end)).toBe(20);
     });
   });
 
@@ -596,12 +610,12 @@ describe('resolveAvailability', () => {
 
       // Should have 5 days * 1 window = 5 windows for Mon, Tue, Thu, Fri
       // Wednesday should have 2 windows: [10,13) and [16,20)
-      const wedWindows = result.filter(w => w.start.getDay() === 3);
+      const wedWindows = result.filter(w => getWeekdayInTz(w.start) === 3);
       expect(wedWindows.length).toBe(2);
-      expect(wedWindows[0].start.getHours()).toBe(10);
-      expect(wedWindows[0].end.getHours()).toBe(13);
-      expect(wedWindows[1].start.getHours()).toBe(16);
-      expect(wedWindows[1].end.getHours()).toBe(20);
+      expect(getHourInTz(wedWindows[0].start)).toBe(10);
+      expect(getHourInTz(wedWindows[0].end)).toBe(13);
+      expect(getHourInTz(wedWindows[1].start)).toBe(16);
+      expect(getHourInTz(wedWindows[1].end)).toBe(20);
     });
   });
 });

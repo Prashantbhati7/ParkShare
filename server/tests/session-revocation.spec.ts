@@ -1,12 +1,11 @@
-import path from 'node:path';
+import { config as testConfig } from '../src/config/env';
 import { createAccessToken } from '../src/utils/jwt';
 import { IdentityUseCases } from '../src/services/identity.service';
 import { authMiddleware } from '../src/middleware/auth.middleware';
 import { FrozenClock } from '../src/utils/clock';
 
-const KEYS_DIR = path.resolve(__dirname, '../../.keys');
-const PRIV_KEY = path.join(KEYS_DIR, 'jwt.pem');
-const PUB_KEY = path.join(KEYS_DIR, 'jwt.pub');
+const PRIV_KEY = testConfig.JWT_PRIVATE_KEY_PATH;
+const PUB_KEY = testConfig.JWT_PUBLIC_KEY_PATH;
 
 describe('Current session identification & immediate revocation enforcement', () => {
   it('marks only the matching familyId session as isCurrent in getUserSessions', async () => {
